@@ -10,6 +10,7 @@
             group: true
             isolate:
               fishPersona: true
+              fishRules: true
             config:
               - id: dsh-token-fish
                 name: "dsh-token-fish"
