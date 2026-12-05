@@ -12,6 +12,7 @@
               fishPersona: true
               fishRules: true
               fishSkills: true
+              fishTasks: true
             config:
               - id: dsh-token-fish
                 name: "dsh-token-fish"
