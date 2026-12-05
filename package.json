@@ -16,6 +16,7 @@
     "locale/*.json",
     "personas/*.md",
     "rules/**",
+    "skills/**",
     "icon.svg",
     "lib",
     "LICENSE",
