@@ -5,8 +5,16 @@
         id: token-fish
         order: 0
         plugins:
-          - id: dsh-token-fish
-            name: "dsh-token-fish"
+          - id: token-fish
+            name: cordis:group
+            group: true
+            isolate:
+              fishPersona: true
+            config:
+              - id: dsh-token-fish
+                name: "dsh-token-fish"
+                config:
+                  defaultPersona: fish
 
           - id: tool-executor-ptc
             name: "@deepseek-ai/dsh-tool-executor-ptc"
