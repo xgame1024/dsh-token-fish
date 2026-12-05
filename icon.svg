@@ -1,0 +1,11 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="dsh-token-fish">
+  <defs>
+    <linearGradient id="aw-body" x1="6" y1="14" x2="29" y2="28" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#67C7FE" />
+      <stop offset="1" stop-color="#3F77D8" />
+    </linearGradient>
+  </defs>
+  <path d="M6 21.5c0-4.1 4.6-7.5 10.6-7.5 4.6 0 7.6 1.7 9.3 4.2h4.6l-2.7 3.3 2.7 3.3h-4.9c-1.9 2.2-4.9 3.4-9 3.4C10.6 28.2 6 25.6 6 21.5Z" fill="url(#aw-body)" />
+  <circle cx="11.2" cy="19.6" r="1.7" fill="#FFFFFF" />
+  <path d="M12.6 12.4c0-1.9 1.5-3.4 3.4-3.4 1.4 0 2.6.8 3.1 2" stroke="#67C7FE" stroke-width="2.2" stroke-linecap="round" />
+</svg>
