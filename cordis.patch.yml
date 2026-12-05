@@ -15,6 +15,7 @@
               fishTasks: true
               fishMemory: true
               fishKnowledge: true
+              fishLearning: true
             config:
               - id: dsh-token-fish
                 name: "dsh-token-fish"
