@@ -1,7 +1,7 @@
 {
   "name": "dsh-token-fish",
   "version": "0.1.0",
-  "description": "",
+  "description": "token-fish 插件：为 DSH Agent 提供可切换人设、分层规则、可复用技能、任务板与长期记忆。",
   "type": "module",
   "license": "MIT",
   "main": "lib/index.js",
@@ -36,5 +36,28 @@
     "bundle": {
       "patch": "./cordis.patch.yml"
     }
-  }
+  },
+  "author": "xgame1024",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/xgame1024/dsh-token-fish.git"
+  },
+  "homepage": "https://github.com/xgame1024/dsh-token-fish#readme",
+  "bugs": {
+    "url": "https://github.com/xgame1024/dsh-token-fish/issues"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "cordis",
+    "plugin",
+    "preset",
+    "persona",
+    "rules",
+    "skills",
+    "memory",
+    "knowledge",
+    "learning",
+    "tasks"
+  ]
 }
