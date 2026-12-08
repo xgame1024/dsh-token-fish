@@ -1,3 +1,27 @@
 {
-  "meta": {}
+  "meta": {
+    "title": "Nerissa (Token Fish)",
+    "description": "持久化 Agent 治理与扩展运行时（分层规则、技能热重载、统一记忆、会话脑区、Hook 与领域 Bundle）。"
+  },
+  "preset": {
+    "name": "Nerissa (Token Fish)",
+    "description": "持久化 Agent 治理与扩展运行时（分层规则、技能热重载、统一记忆、会话脑区、Hook 与领域 Bundle）。"
+  },
+  "languageDirective": "Respond to the user in Simplified Chinese by default (keep code identifiers, commands, and proper nouns in their original form) unless the user explicitly requests another language.",
+  "gitGate": {
+    "broadAdd": "已拦截宽泛暂存命令（`{command}`）。请显式指定文件路径，避免使用 `-A`、`.`、`*` 或 `:/` 误提交未预期或敏感文件。",
+    "forcePush": "高危破坏性推送（`{command}`）可能覆盖或删除远端历史，需要用户明确确认。",
+    "resetHard": "破坏性重置（`{command}`）将不可逆地丢弃未提交修改，需要用户明确确认。",
+    "cleanForce": "破坏性清理（`{command}`）将永久删除未跟踪文件，需要用户明确确认。",
+    "branchForceDelete": "强制删除分支（`{command}`）可能丢失未合并提交，需要用户明确确认。",
+    "stashDrop": "破坏性 Stash 操作（`{command}`）将永久丢弃暂存内容，需要用户明确确认。",
+    "checkoutDiscard": "破坏性检出（`{command}`）将覆盖并丢弃本地修改，需要用户明确确认。",
+    "restoreDiscard": "破坏性恢复（`{command}`）将不可逆地丢弃工作区未暂存修改，需要用户明确确认。",
+    "rewriteHistory": "重写提交历史命令（`{command}`）不可逆，需要用户明确确认。"
+  },
+  "guard": {
+    "subagentWriteDenied": "子代理在 `<dataRoot>` 下仅允许写入共享临时目录（`{scratchDir}`），已拦截对 `{targetPath}` 的写入。",
+    "secretDetected": "已拦截对 `{targetPath}` 的写入：内容命中私钥或敏感凭据模式（{matches}）。严禁向 `<dataRoot>` 写入秘钥。",
+    "artifactFeedbackGate": "[Token Fish 审阅门控] Artifact `{filePath}` 声明了 `requestFeedback: true`。请在此暂停，向用户提供可点击的文件链接并仅提炼需要确认的关键决策，等待确认后再执行；不要在聊天中全文复述该 Artifact。"
+  }
 }

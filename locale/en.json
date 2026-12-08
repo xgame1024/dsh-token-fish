@@ -1,3 +1,27 @@
 {
-  "meta": {}
+  "meta": {
+    "title": "Token Fish",
+    "description": "Persistent Agent governance and extension runtime (Rules, Skills, Memory, Brain, Hooks, Bundles)."
+  },
+  "preset": {
+    "name": "Token Fish",
+    "description": "Persistent Agent governance and extension runtime (Rules, Skills, Memory, Brain, Hooks, Bundles)."
+  },
+  "languageDirective": "Respond to the user in English by default unless the user explicitly writes or requests another language.",
+  "gitGate": {
+    "broadAdd": "Blocked broad staging command (`{command}`). Stage explicit file paths instead of `-A`, `.`, `*`, or `:/` to avoid committing unintended or sensitive files.",
+    "forcePush": "Destructive Git push (`{command}`) can overwrite or delete remote history. Explicit user confirmation is required.",
+    "resetHard": "Destructive `git reset --hard` (`{command}`) discards uncommitted changes irreversibly. Explicit user confirmation is required.",
+    "cleanForce": "Destructive `git clean -f` (`{command}`) permanently deletes untracked files. Explicit user confirmation is required.",
+    "branchForceDelete": "Force deleting a branch (`{command}`) may lose unmerged commits. Explicit user confirmation is required.",
+    "stashDrop": "Destructive stash operation (`{command}`) permanently discards stashed work. Explicit user confirmation is required.",
+    "checkoutDiscard": "Destructive checkout (`{command}`) discards local working tree changes. Explicit user confirmation is required.",
+    "restoreDiscard": "Destructive restore (`{command}`) discards unstaged working tree changes. Explicit user confirmation is required.",
+    "rewriteHistory": "History rewriting command (`{command}`) alters commit history irreversibly. Explicit user confirmation is required."
+  },
+  "guard": {
+    "subagentWriteDenied": "Subagents are only permitted to write inside the shared session scratch directory (`{scratchDir}`) under `<dataRoot>`. Blocked write to `{targetPath}`.",
+    "secretDetected": "Blocked write to `{targetPath}` because the content matches a private key or secret pattern ({matches}). Never store secrets in `<dataRoot>`.",
+    "artifactFeedbackGate": "[Token Fish Review Gate] Artifact `{filePath}` declares `requestFeedback: true`. Stop here, share the clickable link to the artifact, highlight key decisions needing approval, and wait for user confirmation before executing. Do not restate the full artifact in chat."
+  }
 }
