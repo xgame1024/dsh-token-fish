@@ -1,3 +1,6 @@
 {
-  "meta": {}
+  "meta": {
+    "title": "token-fish",
+    "description": "A DSH agent preset with switchable personas, layered rules, skills, a task board, memory and knowledge; the system prompt ships in English and Chinese, English by default."
+  }
 }
