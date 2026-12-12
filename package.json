@@ -15,6 +15,7 @@
     "cordis.patch.yml",
     "locale/*.json",
     "personas/*.md",
+    "prompts/**",
     "rules/**",
     "skills/**",
     "icon.svg",
