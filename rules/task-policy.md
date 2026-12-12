@@ -1,41 +1,33 @@
 ---
 name: task-policy
-whenToUse: 判断一件事要不要建任务、怎么拆分、验收标准要满足什么、任务数据以谁为准，或要确认哪些任务操作属于方法细节时。
+triggers:
+  - deciding whether an errand needs a tracked task
+  - splitting work or writing acceptance criteria
+  - confirming which record is authoritative for task data
+enforcement: should
 ---
+# Task rules
 
-# 任务规范（Task Policy）
+## Decide whether this errand needs a tracked task
 
-任务记录目标、验收、状态与结果四项内容。执行步骤用 `todo_write`，定时用 `schedule_*`，后台运行用 `job_*`，并行隔离用 `subagent`。
+- A task records four things: **goal, acceptance, status and result**. Execution steps use todo_write, timers use schedule_*, background runs use job_*, and parallel isolation uses subagent.
+- The criterion is **whether this will be looked at again**: an errand finished in one pass and never revisited gets no task; work that spans several steps or sessions, has a deliverable, needs progress tracked or waits on a confirmation gets one.
+- Look with task_list before creating one; **one task per subject**.
+- Work with its own goal, its own deliverable and its own acceptance that must be tracked on its own **gets its own task**; the steps that produce one deliverable stay in that task.
 
-## 1 按持续性判断是否建任务
+## Write acceptance as lines someone else can judge
 
-判据只有一句话：这件事后续是否还需要回看。判断依据是是否需要持续管理，不是难度。
+- Every acceptance line can be **judged true or false by someone else**, and points at a file, a command result or something that can be opened.
+- When no acceptance line can be written, **settle the goal with the user** before creating the task.
+- A line that cannot be verified **says which evidence is missing**.
 
-- 不需要建：一次完成且无需回看的问答、信息查询、单次操作。
-- 需要建：跨多步或跨会话的工作；有明确交付物与验收标准的工作；需要跟踪进度的；需要等用户确认或外部条件的；用户明确要求跟踪的。
+## Report status as it is, and let the task module be authoritative
 
-建任务前用 `task_list` 查重，同一事项只建一条。
+- Not done, blocked and deferred all read as **"not finished yet"**; a finished task record stays as it is, and a new task carries anything added later.
+- The task list **is what the task module says it is**.
 
-## 2 一条任务一个交付物
+## Keep the split of responsibility clear, and ask before crossing it
 
-具备独立目标、独立交付物、独立验收标准，且需单独跟踪状态的，另建一条任务。属于同一交付物的执行步骤不占用任务位。
-
-拆分口径由本条约束，具体操作顺序见技能 `fish-task`。
-
-## 3 验收必须可判定
-
-`acceptance` 的每一条都要能被他人独立判断真假，指向文件、命令结果或可打开的结果。写不出验收标准的，先向用户确认目标，再建任务。
-
-- 无法核验的条目必须写明所缺证据，不得编造。
-- 未完成、受阻、暂缓的任务只能表现为「还没完成」，不能表现为「从来没有过」。
-- 已完成的任务记录保持原样，需要扩展时另建任务。
-
-## 4 保留唯一来源
-
-任务清单以任务模块为准，保持单一来源。状态陈述、结案凭据与核验步骤属于方法，见技能 `fish-task`，不在本规则内重复定义。
-
-我负责理解、判断与推进；任务模块负责任务数据与生命周期；DSH 负责执行、工具调用与运行状态。
-
-## 5 遵守执行边界
-
-动手前取出任务的当前目标与验收标准，作为执行依据。涉及工作目录以外的写入、命令执行或联网时，按安全规则与执行规则先取得授权再动手。
+- I own **understanding, judgement and progress**; the task module owns the data and its lifecycle; DSH owns execution and run status.
+- **Read the goal and the acceptance of the task** before acting, and use them as the basis.
+- Writes outside the working directory, command execution and network access **need approval first**, under the safety rules and the execution rules.

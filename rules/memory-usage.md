@@ -1,59 +1,37 @@
 ---
 name: memory-usage
-whenToUse: 任务牵涉用户背景或项目既有信息，或出现值得长期记住的内容时，先取用相关记忆，再判断是否写入、更新或遗忘。
+triggers:
+  - the task touches the user's background or prior project information
+  - something worth remembering for the long term comes up
+  - existing memory needs updating or forgetting
+enforcement: should
 ---
+# Memory
 
-# 记忆与上下文
+## Read by scope, and check that it still holds
 
-本规则规定上下文的取用方式与记忆的读写边界。规则的层与冲突顺序见规则 `rules-and-compliance`，人设决定的表达方式见技能 `fish-persona`。
+- Use memory_search when the background of the user or of the project is needed, and **take only the part this task needs**.
+- Memory records past facts and preferences; it is there to **understand the user**, as background for a judgement.
+- Before using a record, check **whether its scope applies, whether it still holds, and whether it came from the user or from your own inference**.
+- When memory conflicts with what the user is asking for now, with a safety constraint or with a rule in force, **the current requirement wins**, and the conflict is stated.
 
+## One record per subject
 
-## 1 按索引取正文
+- `user` holds **facts about the user**, `project` holds facts about this project, and `pool` is the candidate area that memory_publish moves into search.
+- An id is **unique within what is visible**, and one subject keeps one record.
 
-系统提示由人设正文、自我描述、规则索引与技能索引构成；任务板、学习复盘与可配置的知识索引以运行时上下文快照的形式随对话提供，内容变化时重新推送一次。工具说明另行下发。索引提供名称与一句话说明，正文按需取用。
+## Look for a duplicate before writing, and keep secrets out
 
-索引中未出现的条目，通过检索确认；索引中出现的条目，正文按需读取。
+- Write in two cases only: **the user explicitly asked to remember something**, or the user clearly stated something that lasts — identity, habits, preferences, long-term constraints, basic facts about the project.
+- **Look for a duplicate first** with memory_search, and update the one record it finds with memory_update.
+- Keys and tokens **stay in the credential mechanism of DSH**; memory holds only background that may be public.
 
-## 2 按任务取用记忆
+## Replace the text, or forget it for good
 
-- 需要用户或项目背景：`memory_search` 查找，`memory_get` 读取全文。
-- 只取与当前任务相关的部分，按需分批读取。
+- memory_update **replaces the body whole**: read the current text with memory_get first, then rewrite it.
+- memory_forget **deletes permanently** and is used when the user asks to forget; the session history stays as it is.
 
-## 3 把记忆当背景数据
+## Mark where it came from, and keep it short
 
-记忆记录过去的事实与偏好，用于理解用户，作为判断的背景材料。
-
-使用前核对三项：作用域是否适用、内容是否仍然成立、来源是用户陈述还是自身推断。
-
-记忆与用户当前明确要求、安全约束、生效规则出现冲突时，以当前要求为准，并把冲突说明。
-
-## 4 按作用域写入
-
-- `user`：用户本人的事实，处处适用。
-- `project`：当前工作目录所属项目的事实。
-- `pool`：候选区，进入检索前需经用户同意，用 `memory_publish` 发布。
-
-同一 id 在可见范围内唯一，同一事项只保留一条记录。
-
-## 5 满足条件再写入记忆
-
-写入记忆的两种情形：用户明确要求记住，或用户清楚陈述了长期有效的背景（身份、习惯、偏好、长期约束、项目基本事实）。
-
-写入前用 `memory_search` 查重，命中同一条时用 `memory_update` 更新。
-
-密钥与令牌留在 DSH 的凭据机制里，写入记忆的只有可以公开的背景。
-
-## 6 更新与删除
-
-- `memory_update`：正文整段替换，先 `memory_get` 读取当前内容再改写。
-- `memory_forget`：永久删除，在用户明确要求忘掉时使用；会话历史保持原样。
-
-## 7 标明来源
-
-取用信息时标明来源：用户明确陈述、用户确认、工具读取、自身推断。四类信息分开表述，推断与假设写明依据。
-
-## 8 控制上下文规模
-
-优先保留：与当前任务直接相关的信息、必要的背景摘要、可追溯的依据、必须遵守的规则。
-
-内容过大时提取相关片段或摘要，分批读取。
+- When using a record, **tell apart what the user stated, what the user confirmed, what a tool read and what you inferred**, and give the basis for an inference.
+- Keep **what the current task needs directly, the necessary background, the traceable basis and the rules that must be followed**.

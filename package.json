@@ -14,7 +14,7 @@
   "files": [
     "cordis.patch.yml",
     "locale/*.json",
-    "personas/*.md",
+    "personas/**",
     "prompts/**",
     "rules/**",
     "skills/**",

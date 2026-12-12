@@ -1,53 +1,32 @@
 ---
 name: knowledge-usage
-whenToUse: 需要专业事实、既有结论或项目技术信息，或要把一份文档留下来时，判断查哪一条、写成什么、归知识还是记忆。
+triggers:
+  - needing professional facts, prior conclusions or project technical details
+  - keeping a research note, plan or document for later reuse
+enforcement: should
 ---
+# Knowledge
 
-# 知识库
+## Work out which layer the knowledge belongs in
 
-## 1 把知识当参考材料
+- Knowledge holds professional facts, technical principles and research evidence: it is **reference material for a judgement**, and whether it applies is decided by the task at hand once it has been read.
+- `pool` is the candidate area, and **knowledge_create writes there**; global and project are the published libraries, and knowledge_publish moves a candidate into one of them.
+- Publishing **moves a file**: run it with confirm: true once the user agrees, and use knowledge_update when a document of that name is already published.
 
-知识存放专业信息、技术原理、既有结论与研究依据，作为判断与决策的依据。读到一段知识后，按当前任务判断是否适用。
+## Find the one copy that is needed
 
-## 2 按两区一库组织
+- **Search** when professional background, an earlier research conclusion or project technical detail is needed; a chat or a general-knowledge task goes straight ahead.
+- Locate by **task subject, project scope, tags, title and section, update time and validity**.
+- The runtime context gives **a title-level index**; fetch the body with knowledge_search or knowledge_get, and base the work on what was fetched.
 
-- `pool`：候选区。`knowledge_create` 写入此处，等待发布。
-- 库：`global`（处处适用）与 `project`（当前工作目录专属），通过 `knowledge_publish` 从候选区移入。
+## Mark the source, the conclusion and the reach of both
 
-发布移动文件，取得用户同意后附带 `confirm: true` 执行。同名文档已存在时改用 `knowledge_update` 修改。
+- For an important technical conclusion, prefer **official documentation, standards and a reproducible experiment**; when one subject has several versions, confirm which one this task needs.
+- When writing, **mark separately** what a source states directly, what follows from it, what rests on experience and what is still an unverified assumption.
+- For anything that can change, write down **version, date and conditions**, including interface frameworks, regulations, industry data, standards and pricing terms.
 
-## 3 按任务判断是否检索
+## Update what has expired, keep conflicting claims side by side
 
-需要专业背景、既有研究结论、项目技术信息时检索。闲聊与无需背景知识的任务直接执行。
-
-检索时参考：当前任务主题、项目范围、标签、标题与章节、文档的更新时间与有效性。
-
-## 4 按需检索后使用
-
-运行时上下文里有知识索引（标题级）。正文要主动调用 `knowledge_search` / `knowledge_get` 取，以检索结果作为使用依据。
-
-## 5 按来源判断可信度
-
-重要技术结论优先采用权威来源：官方文档、标准、可复现的实验。同一事项存在多个版本时，确认适用于当前任务的版本。
-
-知识库中的内容作为参考，其正确性与时效按来源核对。
-
-写作时区分四类表述：来源直接支持的事实、由事实推出的结论、基于经验的建议、尚未验证的假设。后两类在文字中单独标明。
-
-## 6 按版本与时效使用
-
-会变化的内容写明版本、日期与适用条件：接口与框架、法规与政策、行业数据、标准规范、价格与服务条款。
-
-使用前核对时效，发现过期时用 `knowledge_update` 就地更新，保持同一条记录。
-
-## 7 出现冲突时并列比较
-
-知识库内容与当前权威信息或用户新提供的信息出现出入时：
-
-1. 指出冲突点。
-2. 核对来源与发布时间。
-3. 核对版本与适用条件。
-4. 必要时重新验证。
-5. 判断不出结论时并列保留两种说法，标明各自的适用条件。
-
-不同版本、不同条件下的不同结论，先对齐条件再判断。
+- **Check how current it is** before using knowledge, and update it in place with knowledge_update once it has expired, keeping one record.
+- When it disagrees with current authoritative information or with something the user has just said, **name the point of conflict**, check sources, publication dates, versions and conditions, and verify it again when that is needed.
+- A conflict that cannot be settled **keeps both claims side by side**, each with its own conditions; two conclusions that hold under different conditions are compared after the conditions are aligned.

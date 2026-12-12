@@ -16,11 +16,10 @@
               fishMemory: true
               fishKnowledge: true
               fishLearning: true
+              fishPrompt: true
             config:
               - id: dsh-token-fish
                 name: "dsh-token-fish"
-                config:
-                  defaultPersona: fish
 
           - id: tool-executor-ptc
             name: "@deepseek-ai/dsh-tool-executor-ptc"
