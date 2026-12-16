@@ -21,8 +21,8 @@
               - id: dsh-token-fish
                 name: "dsh-token-fish"
 
-          - id: tool-executor-ptc
-            name: "@deepseek-ai/dsh-tool-executor-ptc"
+          - id: tool-registry-ptc
+            name: "@deepseek-ai/dsh-tool-registry-ptc"
 
           - id: tool-plugin-manager
             name: "@deepseek-ai/dsh-plugin-manager/tools"
