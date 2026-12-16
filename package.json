@@ -1,6 +1,6 @@
 {
   "name": "dsh-token-fish",
-  "version": "0.1.0",
+  "version": "0.2.0-agy.0",
   "description": "Persistent Agent governance and AGY (Antigravity) runtime carrier for DeepSeek Harness (DSH).",
   "type": "module",
   "main": "lib/index.js",
