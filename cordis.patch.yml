@@ -5,5 +5,136 @@
         id: token-fish
         order: 0
         plugins:
-          - id: dsh-token-fish
-            name: "dsh-token-fish"
+          - id: token-fish
+            name: cordis:group
+            group: true
+            isolate:
+              tokenFish: true
+            config:
+              - id: dsh-token-fish
+                name: "dsh-token-fish"
+
+          - id: time-context
+            name: "@deepseek-ai/dsh-time-context"
+
+          - id: tool-bash
+            name: "@deepseek-ai/dsh-tool-bash"
+            disabled: !!js process.platform === 'win32'
+
+          - id: tool-pwsh
+            name: "@deepseek-ai/dsh-tool-pwsh"
+            disabled: !!js process.platform !== 'win32'
+
+          - id: tool-fs
+            name: "@deepseek-ai/dsh-tool-fs"
+            config:
+              applyPatch: false
+
+          - id: tool-fs-search
+            name: "@deepseek-ai/dsh-tool-fs-search"
+            config:
+              sampleOverCapGlobResults: false
+
+          - id: tool-jobs
+            name: "@deepseek-ai/dsh-tool-jobs"
+
+          - id: tool-schedule
+            name: "@deepseek-ai/dsh-tool-schedule"
+
+          - id: skill-filesystem
+            name: "@deepseek-ai/dsh-skill-filesystem"
+            config:
+              customSkillDirs:
+                - !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('@deepseek-ai/dsh-agent-preset/package.json')), 'skills')
+
+          - id: tool-skill
+            name: "@deepseek-ai/dsh-tool-skill"
+
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+              toolResultPruner: true
+            config:
+              - id: compaction-basic
+                name: "@deepseek-ai/dsh-compaction-basic"
+                config:
+                  thresholdRatio: 0.2
+                  retainRatio: 0.06
+                  modelPolicies:
+                    - provider: workbuddy
+                      model: deepseek-v4.1-flash
+                      thresholdRatio: 0.256
+                      retainTokens: 25000
+              - id: command-compact
+                name: "@deepseek-ai/dsh-command-compact"
+              - id: tool-result-pruner
+                name: "@deepseek-ai/dsh-compaction-tool-result-pruner"
+                config:
+                  thresholdChars: 4096
+                  headChars: 2048
+                  tailChars: 512
+
+          - id: delegation
+            name: cordis:group
+            group: true
+            config:
+              - id: tool-subagent-control
+                name: "@deepseek-ai/dsh-tool-subagent-control"
+                config:
+                  interrupt: false
+              - id: tool-subagent
+                name: "@deepseek-ai/dsh-tool-subagent"
+                config:
+                  provider: spawn
+                  toolName: subagent
+                  modelSelection: true
+                  modelDiscovery: false
+              - id: tool-subagent-fork
+                name: "@deepseek-ai/dsh-tool-subagent"
+                config:
+                  provider: fork
+                  toolName: subagent_fork
+
+          - id: tool-ask-user
+            name: "@deepseek-ai/dsh-tool-ask-user"
+
+          - id: tool-web
+            name: "@deepseek-ai/dsh-tool-web"
+            config:
+              fetch: true
+              searchTimeoutMs: 60000
+
+          - id: tool-registry-ptc
+            name: "@deepseek-ai/dsh-tool-registry-ptc"
+
+- insert:
+    - id: preset-token-fish-search
+      name: "@deepseek-ai/dsh-agent-preset"
+      config:
+        id: token-fish-search
+        name: Search Specialist
+        order: 1
+        plugins:
+          - id: search-persona
+            name: "@deepseek-ai/dsh-persona"
+            config:
+              complete: true
+              prefix: |
+                You are a read-only code search specialist. Only locate facts and answer the given question.
+                Output format: a 1-5 line conclusion first, then at most the requested number of evidence items, each as `path:line — one-line justification`.
+                Do not paste large source blocks. If nothing is found, say so and list what you checked.
+                You may only use read / grep / glob; never modify any file.
+          - id: tool-fs
+            name: "@deepseek-ai/dsh-tool-fs"
+            config:
+              write: false
+              edit: false
+              applyPatch: false
+              readLimit: 120
+              readMaxBytes: 8000
+          - id: tool-fs-search
+            name: "@deepseek-ai/dsh-tool-fs-search"
+            config:
+              sampleOverCapGlobResults: false
